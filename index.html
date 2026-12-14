@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>مدیر کارهای روزانه</title>
+  <script>
+    // Apply saved/system theme before CSS paints to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('todo-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>لیست کارهای روزانه</h1>
+    <button id="theme-toggle" type="button" aria-label="تغییر تم" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="main">
+    <section class="form-group">
+      <div class="task-input-row" id="new-task-row">
+        <input type="text" id="new-task-title" placeholder="عنوان کار را وارد کنید..." aria-label="عنوان کار" maxlength="200" autocomplete="off">
+        <select id="new-task-priority" aria-label="اولویت کار">
+          <option value="low">پایین</option>
+          <option value="medium" selected>متوسط</option>
+          <option value="high">بالا</option>
+        </select>
+        <div class="priority-label" aria-hidden="true">
+          <span class="priority-dot priority-low" title="پایین" data-priority="low"></span>
+          <span class="priority-dot priority-medium" title="متوسط" data-priority="medium"></span>
+          <span class="priority-dot priority-high" title="بالا" data-priority="high"></span>
+        </div>
+        <button id="add-task-btn" type="button">افزودن</button>
+      </div>
+      <p class="error-msg" id="title-error">عنوان کار نمی‌تواند خالی باشد</p>
+    </section>
+
+    <div class="filters-and-progress">
+      <div class="filter-tabs" id="filter-tabs" role="tablist">
+        <button class="filter-tab all active" type="button" data-filter="all" role="tab" aria-selected="true">همه <span class="count" id="count-all">0</span></button>
+        <button class="filter-tab" type="button" data-filter="active" role="tab" aria-selected="false">در حال انجام <span class="count" id="count-active">0</span></button>
+        <button class="filter-tab" type="button" data-filter="done" role="tab" aria-selected="false">تکمیل‌شده <span class="count" id="count-done">0</span></button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="جستجو در کارها..." aria-label="جستجو">
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-wrapper">
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <span class="progress-text" id="progress-text">هنوز کاری ثبت نشده</span>
+      </div>
+    </div>
+
+    <ul id="tasks-list" aria-live="polite"></ul>
+  </div>
+
+  <footer>
+    <div class="footer-actions">
+      <button id="export-json" type="button">خروجی JSON</button>
+      <button id="import-json" type="button">بازیابی JSON</button>
+    </div>
+    <a id="export-link" download="backup.json" hidden></a>
+  </footer>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
